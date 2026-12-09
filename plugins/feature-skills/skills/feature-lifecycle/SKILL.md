@@ -17,21 +17,21 @@ description: Deliver features in an isolated worktree through specification, dev
 
 从当前 catalog 的名称和描述解析直接依赖 `feature-spec`、`feature-dev`、`feature-review`，可用性检查不读取三个能力正文。优先使用相同命名空间的实际标识；裸标识对应裸标识。必需能力不可用时暂停，不内联替代。只在实际调用当前能力时完整读取其入口和所需 reference；等待当前能力结果期间不预加载下一能力。内部依赖由能力自查。
 
-初始化前完整读取 [编排契约](references/lifecycle-orchestration-contract.md) 和 [Stage 1 初始化](references/stage-1-initialization.md)。初始化完成后显式调用 `feature-spec`，传入当前需求、用户指定资料、已取得事实和 `docs/superpowers/specs/YYYY-MM-DD-<feature-slug>-design.md` 输出路径。需求调查、范围完整性和收敛方法完全由它负责。
+初始化前完整读取 [编排契约](references/lifecycle-orchestration-contract.md) 和 [Stage 1 初始化](references/stage-1-initialization.md)。初始化后显式调用 `feature-spec`，传入本次实施范围、用户指定资料、已知事实及明确的输出约定。仓库内已有规格使用隔离 worktree 中的对应文件；仓库外资料可作为输入，最终规格随仓库交付。由 spec 判断采用原文、原位修订或新建。
 
-按编排契约消费返回结果。`implementation-ready` 且接口检查通过后，只提交最终 spec，记录实际路径、内容身份、授权责任和未验证项，产生 spec 路径观察点并自动进入 Stage 2。需要用户决定或授权时只询问能力返回的最小缺口。
+收到 `implementation-ready` 后核对实际路径、内容身份和适用范围。最终规格与当前 HEAD 中同路径内容一致时直接采用，跳过暂存和提交；新增或修订时只提交该规格。核对最终规格可从当前提交读取后，记录路径、内容身份、适用范围、授权责任和未验证项，产生 spec 路径观察点并自动进入 Stage 2。需要用户决定或授权时只询问能力返回的最小缺口。
 
-后续回到 Stage 1 时复用本次 worktree 和流程文档，把新事实与当前 spec 交给能力重写；不重新初始化或创建第二份 spec。能力完成后提交当前 spec，再按顺序继续。
+后续回到 Stage 1 时复用本次 worktree 和流程文档，将新事实与当前规格交给 spec 收敛。原文件仍适用时原位继续；基线已移动或替换规格时，按新基线定位有效文件并更新路径与内容身份。原文已删除且去向不明时，将该事实交给 spec 判定，不凭旧记录恢复文件。按上述核对和提交规则继续。
 
 ## Stage 2
 
-显式调用 `feature-dev`，传入实施就绪 spec、仓库、允许责任范围、受保护行为和适用项目指令。执行方式、技术映射、批次、代理预算和验证由它决定。
+显式调用 `feature-dev`，传入同一份实施就绪 spec 及本次适用范围、仓库、允许责任范围、受保护行为和适用项目指令。执行方式、技术映射、批次、代理预算和验证由它决定。
 
 返回需求变化时回 Stage 1；返回 `completed` 且接口检查确认本次实现已提交后，保存实际修改、提交 SHA、结果、验证证据及限制，产生实现进度观察点，自动进入 Stage 3。授权缺口、执行失败与用户停止边界按编排契约处理。
 
 ## Stage 3
 
-显式调用 `feature-review`，传入当前需求、最终 spec、固定的 `delivery-base-sha`、相对该基线的完整实际 diff、当前内容身份、已有验证证据和 `docs/review/YYYY-MM-DD-<feature-slug>-review-round-<N>.md` 报告路径。明确授权评审、契约内修复与必要验证；具体评审及证据处置由它负责。
+显式调用 `feature-review`，传入当前需求、同一份最终 spec 及本次适用范围、固定的 `delivery-base-sha`、相对该基线的完整实际 diff、当前内容身份、已有验证证据和 `docs/review/YYYY-MM-DD-<feature-slug>-review-round-<N>.md` 报告路径。明确授权评审、契约内修复与必要验证；具体评审及证据处置由它负责。
 
 返回需求变化时回 Stage 1；返回 `completed` 且没有阻塞项、接口检查通过后，登记报告及最终内容身份、结论、验证证据和限制。自动完整读取并执行 [整合准备](references/integration-preparation.md)。这是独立编排阶段，不属于 Stage 3。
 

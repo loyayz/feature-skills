@@ -18,13 +18,15 @@ codex plugin add feature-skills@loyayz-feature-skills
 
 安装后请新建一个 Codex 任务，让新 Skill 在干净的上下文中加载。可以通过 `$skill-name` 显式调用，也可以由 Codex 根据 `SKILL.md` 中的 `description` 自动选择。
 
+使用 `feature-spec` 前，确认 `grilling` 和 `domain-modeling` 都已列在当前会话的可用 Skill 中。`feature-simple` 和 `feature-lifecycle` 进入规格阶段时也需要这两个依赖。安装来源见 [mattpocock/skills](https://github.com/mattpocock/skills)。
+
 ## Skills
 
 | Skill | 用途 | 调用方式 |
 |---|---|---|
 | `feature-lifecycle` | 显式启动最终 Spec、开发、评审、整合与清理的全生命周期流程。 | 仅显式 `$feature-lifecycle` |
 | `feature-simple` | 围绕同一份 Spec 逐项收敛需求、实现并提交，持续讨论下一项需求。 | 仅显式 `$feature-simple` |
-| `feature-spec` | 显式收敛需求、完成第一原理设计并形成唯一最终 Spec。 | 仅显式 `$feature-spec` |
+| `feature-spec` | 显式收敛需求、完成第一性原理设计并形成唯一最终 Spec。 | 仅显式 `$feature-spec` |
 | `feature-dev` | 显式依据已固化的实施就绪 Spec 自主选择执行方式并完成实现与受影响验证。 | 仅显式 `$feature-dev` |
 | `feature-review` | 显式执行双轴评审，并按授权完成缺陷修复和验证。 | 仅显式 `$feature-review` |
 

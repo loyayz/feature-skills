@@ -9,7 +9,7 @@ Converge the current request into one implementation-ready specification. This s
 
 Only run when the user explicitly requests this skill, or when an explicitly user-started workflow actively invokes it as a dependency. Ordinary task matching, recommendations from other skills, and discussing, reviewing, or editing this skill are not execution authorization. Without either authorized source, do not enter the workflow. Catalog visibility is not permission to execute; the caller check is only an entry gate and introduces no orchestration responsibilities.
 
-Use the current user request, user-provided documents, applicable project instructions, and relevant repository evidence as inputs. Honor an explicit output path or format. When invoked independently without an output path, save the finalized spec at `docs/specs/YY-MM/YYYY-MM-dd-<topic>.md` relative to the current project root; user preferences override this default. A composed invocation follows the output path supplied by its caller. Return the saved path; do not default to a conversation-only spec. This skill does not infer permission to commit or add approval or implementation handoff steps.
+Use the current request, supplied documents, applicable project instructions, and relevant repository evidence. Honor an explicit output path or format, including a path supplied by a caller. Complete the four passes against the requested scope. Adopt a suitable existing spec at its current path when it covers that scope, or update it in place when decisions change. When a new spec is needed, use the project's spec location, falling back to `docs/specs/YY-MM/YYYY-MM-dd-<topic>.md` under the project root. Return a file unless the user explicitly requests conversation-only output.
 
 Read [the specification workflow](references/spec.md) completely before investigating or writing the result.
 
@@ -23,4 +23,4 @@ Confirm `grilling` and `domain-modeling` through the runtime's available skill c
 
 The specification workflow owns the four ordered passes, their visible checkpoints, and invalidation rules. Apply the same contract for independent and composed use; the caller does not supply the investigation method or decide readiness. Internal dependencies supply methods within this skill's boundaries, not additional approval or questioning gates.
 
-Return the workflow's result status, final specification and actual path when requested, convergence evidence, and any unresolved facts or authority gaps. Only this skill judges whether its completion conditions are satisfied.
+Return the workflow's result as defined in the specification workflow. Only this skill judges whether its completion conditions are satisfied.

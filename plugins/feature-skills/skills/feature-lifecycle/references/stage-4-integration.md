@@ -59,7 +59,7 @@ soft reset 不会自动暂存当前未提交、未跟踪或删除的交付。必
 - 尚不是祖先：在 feature worktree 对该 SHA 自动 rebase。同一 SHA 不重复自动 rebase；base 前进到新的 SHA 时可再次对齐。
 - rebase 冲突或失败：按异常路由处理，不在 Stage 4 解决冲突。
 
-无冲突成功后，确认目标 SHA 已是 feature 祖先，才推进 `delivery-base-sha`。按相对新基线的净交付刷新 manifest 及已有 merge-ready 快照，排除 base 自身的增改删，保持 `initial-base-sha` 不变；留在 Stage 4 继续，复用评审与工程证据。
+对齐成功后，确认目标 SHA 已是 feature 祖先，才推进 `delivery-base-sha`。按相对新基线的净交付刷新 manifest，排除 base 自身的增改删，保持 `initial-base-sha` 不变。直接采用的规格通常在 diff 之外，也要在对齐后的提交中核对原路径及内容身份；路径或内容变化时将差异交回 Stage 1 确认适用范围及契约，再按阶段继续。规格和交付均未变化时刷新已有 merge-ready 快照，复用评审与工程证据。
 
 检查期间 base 再次前进时，按新的 SHA 重复本节；是否仍有合并授权只按共同约束判断。
 
@@ -79,7 +79,7 @@ soft reset 不会自动暂存当前未提交、未跟踪或删除的交付。必
 
 成功后立即确认 base HEAD 等于 feature HEAD，或 feature HEAD 已是 base 的祖先；后继提交属于其他任务，不扩展评审或验证。失败按异常路由处理。
 
-祖先检查通过后、删除过程文件前，原位更新流程文档为 `completed / integrated`、清理待执行，替换旧 merge-ready、待授权和待合并动作。最终 spec 路径改为原仓库下已整合的同一 Stage 1 Markdown spec，并产生一次完成态观察；观察结果不阻塞清理。
+祖先检查通过后、删除过程文件前，原位更新流程文档为 `completed / integrated`、清理待执行，替换旧 merge-ready、待授权和待合并动作。以 Stage 1 记录的仓库相对路径定位整合提交中的最终规格，将文档引用指回原仓库，并产生一次完成态观察；观察结果不阻塞清理。
 
 ## 安全清理与最终输出
 
